@@ -324,7 +324,7 @@ a {
   background:
     radial-gradient(ellipse 60% 40% at 50% 52%, rgba(9, 8, 23, 0.7), transparent),
     linear-gradient(rgba(9, 8, 23, 0.1), rgba(9, 8, 23, 0.55)),
-    url("/images/cyberpunk-city.png") center / cover no-repeat;
+    url("/devops-club-website/images/cyberpunk-city.png") center / cover no-repeat;
 }
 
 .intro-skip {

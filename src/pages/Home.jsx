@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Terminal, Activity } from "lucide-react";
 import About from "../sections/About";
-
+import { Link } from "react-router-dom";
 export default function Home() {
   const scrollToAbout = () => {
     document.getElementById("about")?.scrollIntoView({

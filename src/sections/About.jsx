@@ -123,7 +123,7 @@ export default function About() {
                 group-hover:scale-105"
               style={{
                 backgroundImage:
-                  "url('/images/devops-tech-environment.png')",
+                  "url('${import.meta.env.BASE_URL}images/devops-tech-environment.png')",
               }}
             />
 

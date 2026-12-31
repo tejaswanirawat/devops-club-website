@@ -54,7 +54,7 @@ export default function EventsPage() {
         <div
           className="absolute inset-0 bg-cover bg-center scale-105"
           style={{
-            backgroundImage: "url('/images/events-hero.png')",
+            backgroundImage: "url('${import.meta.env.BASE_URL}images/events-hero.png')",
           }}
         />
 
@@ -245,7 +245,7 @@ export default function EventsPage() {
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-[1500ms] group-hover:scale-105"
               style={{
-                backgroundImage: "url('/images/flagship-hackathon.png')",
+                backgroundImage: "url('${import.meta.env.BASE_URL}images/flagship-hackathon.png')",
               }}
             />
 
