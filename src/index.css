@@ -1,0 +1,597 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ==============================
+   GLOBAL THEME
+================================ */
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #F5F3FF;
+  background: #140B2E;
+
+  --bg-primary: #140B2E;
+  --bg-secondary: #231650;
+
+  --neon-cyan: #00F0FF;
+  --neon-pink: #FF2BD6;
+  --neon-yellow: #FCEE0A;
+  --neon-lime: #B6FF3C;
+
+  --text-primary: #F5F3FF;
+  --text-muted: #C9C2E8;
+}
+/* Keep box sizing consistent without overriding Tailwind spacing */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==============================
+   TYPOGRAPHY
+================================ */
+
+.font-heading {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.font-subheading {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* ==============================
+   BACKGROUND EFFECTS
+================================ */
+
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.045) 1px, transparent 1px);
+
+  background-size: 55px 55px;
+}
+
+.neon-text {
+  color: var(--neon-cyan);
+  text-shadow:
+    0 0 8px rgba(0, 245, 255, 0.7),
+    0 0 25px rgba(0, 245, 255, 0.35);
+}
+
+.neon-border {
+  border: 1px solid rgba(0, 245, 255, 0.4);
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.08);
+}
+
+.glass {
+  background: rgba(20, 20, 40, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* ==============================
+   ANIMATIONS
+================================ */
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.7;
+    box-shadow: 0 0 8px var(--neon-cyan);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 22px var(--neon-cyan);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+/* ==============================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080812;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #353552;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* ==============================
+   SELECTION
+================================ */
+
+::selection {
+  background: rgba(0, 245, 255, 0.3);
+  color: white;
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* SCENE 2 - DEVOPS TITLE REVEAL */
+
+.scene-two {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+  text-align: center;
+}
+
+.scene-two-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse,
+    rgba(118, 43, 255, 0.12),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.scene-two-label {
+  position: relative;
+  z-index: 2;
+  color: #00d9ff;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 6px;
+  margin-bottom: 25px;
+}
+
+.scene-two-title-wrapper {
+  position: relative;
+}
+
+.scene-two-title {
+  position: relative;
+  z-index: 2;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(65px, 13vw, 170px);
+  font-weight: 900;
+  letter-spacing: 12px;
+  color: #ffffff;
+    text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.7),
+    0 0 20px #762bff,
+    0 0 45px rgba(118, 43, 255, 0.6);
+}
+
+.scene-two-glitch {
+  position: absolute;
+  inset: 0;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(65px, 13vw, 170px);
+  font-weight: 900;
+  letter-spacing: 12px;
+  color: #00d9ff;
+  text-shadow: 4px 0 #ff2e93;
+  transform: translate(5px, -3px);
+  pointer-events: none;
+}
+
+.scene-two-line {
+  height: 2px;
+  margin-top: 25px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00d9ff,
+    #762bff,
+    transparent
+  );
+  box-shadow: 0 0 15px #00d9ff;
+}
+
+.scene-two-subtitle {
+  position: relative;
+  z-index: 2;
+  margin-top: 25px;
+  color: #b6ff54;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .scene-two-title {
+    letter-spacing: 4px;
+  }
+
+  .scene-two-glitch {
+    letter-spacing: 4px;
+  }
+
+  .scene-two-label {
+    letter-spacing: 3px;
+  }
+
+  .scene-two-subtitle {
+    letter-spacing: 3px !important;
+  }
+}
+
+/* INTRO CONTROLLER */
+
+.intro-container {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #090817;
+}
+
+.intro-city {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 52%, rgba(9, 8, 23, 0.7), transparent),
+    linear-gradient(rgba(9, 8, 23, 0.1), rgba(9, 8, 23, 0.55)),
+    url("/images/cyberpunk-city.png") center / cover no-repeat;
+}
+
+.intro-skip {
+  position: absolute;
+  z-index: 100;
+  right: 35px;
+  bottom: 30px;
+  padding: 12px 20px;
+  color: #00d9ff;
+  background: rgba(9, 8, 23, 0.7);
+  border: 1px solid rgba(0, 217, 255, 0.4);
+  border-radius: 6px;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.intro-skip:hover {
+  background: #00d9ff;
+  color: #090817;
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+/* ========================================
+   DEVOPS CLUB — CYBERPUNK DESIGN SYSTEM
+======================================== */
+
+:root {
+  --cyber-bg: #080817;
+  --cyber-surface: #101027;
+  --cyber-purple: #873cff;
+  --cyber-blue: #1677ff;
+  --cyber-cyan: #00d9ff;
+  --cyber-green: #a6ff4d;
+  --cyber-pink: #ff4fa3;
+  --cyber-white: #f5f4ff;
+  --cyber-muted: #aaa9c3;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cyber-bg);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #140B2E;
+  color: #F5F3FF;
+  overflow-x: hidden;
+}
+
+/* Selection colour */
+::selection {
+  background: var(--cyber-cyan);
+  color: #080817;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080817;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--cyber-purple),
+    var(--cyber-cyan)
+  );
+  border-radius: 20px;
+}
+
+/* Shared glass surface */
+.glass {
+  background: rgba(15, 15, 38, 0.72);
+  border: 1px solid rgba(0, 217, 255, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Neon text utilities */
+.neon-cyan {
+  color: var(--cyber-cyan);
+  text-shadow: 0 0 12px rgba(0, 217, 255, 0.65);
+}
+
+.neon-purple {
+  color: var(--cyber-purple);
+  text-shadow: 0 0 15px rgba(135, 60, 255, 0.65);
+}
+
+/* Gradient text */
+.cyber-gradient-text {
+  background: linear-gradient(
+    90deg,
+    #00d9ff,
+    #873cff,
+    #ff4fa3
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Glowing section divider */
+.cyber-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #873cff,
+    #00d9ff,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.35);
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* EVENTS HERO GLITCH EFFECT */
+.glitch-heading {
+  animation: heading-glitch 4s infinite;
+}
+
+@keyframes heading-glitch {
+  0%, 92%, 100% {
+    transform: translateX(0);
+    text-shadow: none;
+  }
+
+  93% {
+    transform: translateX(-3px);
+    text-shadow: 3px 0 #00d9ff, -3px 0 #ff4fa3;
+  }
+
+  94% {
+    transform: translateX(3px);
+    text-shadow: -3px 0 #00d9ff, 3px 0 #ff4fa3;
+  }
+
+  95% {
+    transform: translateX(0);
+    text-shadow: none;
+  }
+}
+/* =================================
+   GLOBAL CYBERPUNK CURSOR GLOW
+================================= */
+
+.global-cursor-glow {
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(0, 217, 255, 0.10) 0%,
+    rgba(135, 60, 255, 0.07) 35%,
+    rgba(255, 79, 163, 0.035) 55%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  transition: left 0.12s ease-out, top 0.12s ease-out;
+}
+/* =====================================
+   GLOBAL CYBERPUNK HOVER EFFECTS
+===================================== */
+
+/* Neon glow on interactive elements */
+.cyber-hover {
+  position: relative;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.cyber-hover:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 217, 255, 0.65);
+  box-shadow:
+    0 0 12px rgba(0, 217, 255, 0.18),
+    0 0 30px rgba(135, 60, 255, 0.15);
+}
+
+/* Animated neon border */
+.cyber-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.cyber-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    #00d9ff,
+    #873cff,
+    #ff4fa3,
+    transparent
+  );
+  background-size: 300% 300%;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.35s ease;
+  animation: cyber-border-flow 4s linear infinite;
+}
+
+.cyber-border:hover::before {
+  opacity: 1;
+}
+
+@keyframes cyber-border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+/* Neon button */
+.cyber-button {
+  transition: all 0.3s ease;
+}
+
+.cyber-button:hover {
+  box-shadow:
+    0 0 15px rgba(0, 217, 255, 0.4),
+    0 0 35px rgba(135, 60, 255, 0.25);
+  transform: translateY(-3px);
+}
+/* HOME HERO BACKGROUND */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #090817 0%, rgb(9 8 23 / 0.85) 35%, transparent 65%),
+    url("/images/hero-coder.png") 70% center / cover no-repeat;
+}
+
+@media (max-width: 700px) {
+  .hero-bg {
+    background:
+      linear-gradient(rgb(9 8 23 / 0.8), rgb(9 8 23 / 0.8)),
+      url("/images/hero-coder.png") 70% center / cover no-repeat;
+  }
+}
