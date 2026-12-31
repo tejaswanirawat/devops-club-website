@@ -21,7 +21,7 @@ export default function Home() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/images/cyberpunk-city.png')",
+            backgroundImage: "url('${import.meta.env.BASE_URL}images/cyberpunk-city.png')",
           }}
         />
 
