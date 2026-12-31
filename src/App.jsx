@@ -23,7 +23,7 @@ function App() {
   const [introFinished, setIntroFinished] = useState(false);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AnimatePresence>
         {!introFinished && (
           <Intro
