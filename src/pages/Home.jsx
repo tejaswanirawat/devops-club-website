@@ -19,11 +19,11 @@ export default function Home() {
 
         {/* City background */}
         <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('${import.meta.env.BASE_URL}images/cyberpunk-city.png')",
-          }}
-        />
+  className="absolute inset-0 bg-cover bg-center"
+  style={{
+    backgroundImage: `url("${import.meta.env.BASE_URL}images/cyberpunk-city.png")`,
+  }}
+/>
 
         {/* Cinematic overlays */}
         <div className="absolute inset-0 bg-gradient-to-r
