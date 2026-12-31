@@ -122,9 +122,8 @@ export default function About() {
                 transition-transform duration-1000
                 group-hover:scale-105"
               style={{
-                backgroundImage:
-                  "url('${import.meta.env.BASE_URL}images/devops-tech-environment.png')",
-              }}
+  backgroundImage: `url("${import.meta.env.BASE_URL}images/devops-tech-environment.png")`,
+}}
             />
 
             <div className="absolute inset-0

@@ -585,13 +585,13 @@ body {
   pointer-events: none;
   background:
     linear-gradient(90deg, #090817 0%, rgb(9 8 23 / 0.85) 35%, transparent 65%),
-    url("/images/hero-coder.png") 70% center / cover no-repeat;
+    url("/devops-club-website/images/hero-coder.png") 70% center / cover no-repeat;
 }
 
 @media (max-width: 700px) {
   .hero-bg {
     background:
       linear-gradient(rgb(9 8 23 / 0.8), rgb(9 8 23 / 0.8)),
-      url("/images/hero-coder.png") 70% center / cover no-repeat;
+      url("/devops-club-website/images/hero-coder.png") 70% center / cover no-repeat;
   }
 }
